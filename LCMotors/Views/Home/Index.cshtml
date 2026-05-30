@@ -1,0 +1,65 @@
+﻿@model IEnumerable<LCMotors.Models.Carro>
+
+@{
+    ViewData["Title"] = "Página Inicial - LC Motors";
+}
+
+<div id="carrosselDestaques" class="carousel slide shadow rounded mb-5" data-bs-ride="carousel">
+    <div class="carousel-indicators">
+        <button type="button" data-bs-target="#carrosselDestaques" data-bs-slide-to="0" class="active"></button>
+        <button type="button" data-bs-target="#carrosselDestaques" data-bs-slide-to="1"></button>
+        <button type="button" data-bs-target="#carrosselDestaques" data-bs-slide-to="2"></button>
+    </div>
+    <div class="carousel-inner text-white">
+        <div class="carousel-item active" style="background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=1200') center/cover; height: 400px;">
+            <div class="carousel-caption d-none d-md-block text-start pb-5">
+                <h1 class="display-4 fw-bold">Modelos Esportivos</h1>
+                <p class="lead">Sinta a potência e a adrenalina nas pistas.</p>
+                <a href="#vitrine" class="btn btn-danger btn-lg">Ver Estoque</a>
+            </div>
+        </div>
+        <div class="carousel-item" style="background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?w=1200') center/cover; height: 400px;">
+            <div class="carousel-caption d-none d-md-block text-start pb-5">
+                <h1 class="display-4 fw-bold">SUVs para a Família</h1>
+                <p class="lead">Conforto, espaço e segurança para quem você ama.</p>
+                <a href="#vitrine" class="btn btn-danger btn-lg">Conhecer</a>
+            </div>
+        </div>
+        <div class="carousel-item" style="background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1563720223185-11003d516935?w=1200') center/cover; height: 400px;">
+            <div class="carousel-caption d-none d-md-block text-start pb-5">
+                <h1 class="display-4 fw-bold">A Revolução Elétrica</h1>
+                <p class="lead">Tecnologia sustentável de ponta já disponível.</p>
+                <a href="#vitrine" class="btn btn-danger btn-lg">Explorar</a>
+            </div>
+        </div>
+    </div>
+    <button class="carousel-control-prev" type="button" data-bs-target="#carrosselDestaques" data-bs-slide-to="prev">
+        <span class="carousel-control-prev-icon"></span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#carrosselDestaques" data-bs-slide-to="next">
+        <span class="carousel-control-next-icon"></span>
+    </button>
+</div>
+
+<div class="container my-5" id="vitrine">
+    <h2 class="text-center mb-4 fw-bold">Nossos Veículos em Destaque</h2>
+    <div class="row row-cols-1 row-cols-md-3 g-4">
+        @foreach (var carro in Model)
+        {
+            <div class="col">
+                <div class="card h-100 shadow-sm border-0 transition-card">
+                    <img src="@carro.ImagemUrl" class="card-img-top" alt="@carro.Nome" style="height: 220px; object-fit: cover;">
+                    <div class="card-body">
+                        <span class="badge bg-secondary mb-2">@carro.Categoria</span>
+                        <h5 class="card-title fw-bold text-dark">@carro.Nome</h5>
+                        <p class="card-text text-muted text-truncate">@carro.Descricao</p>
+                        <h4 class="text-danger fw-bold mb-3">R$ @carro.Preco.ToString("N2")</h4>
+                        <div class="d-grid">
+                            <a asp-action="Detalhes" asp-route-id="@carro.Id" class="btn btn-outline-danger">Ver Detalhes</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>

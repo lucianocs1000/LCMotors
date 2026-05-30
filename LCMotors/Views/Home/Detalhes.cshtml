@@ -1,0 +1,26 @@
+﻿@model LCMotors.Models.Carro
+
+@{
+    ViewData["Title"] = Model.Nome;
+}
+
+<div class="container my-5">
+    <div class="row pt-5">
+        <div class="col-md-6 mb-4">
+            <img src="@Model.ImagemUrl" class="img-fluid rounded shadow" alt="@Model.Nome" style="width: 100%; max-height: 450px; object-fit: cover;">
+        </div>
+        <div class="col-md-6 d-flex flex-column justify-content-center">
+            <span class="badge bg-secondary align-self-start mb-2">@Model.Categoria</span>
+            <h1 class="display-5 fw-bold text-dark mb-3">@Model.Nome</h1>
+            <h2 class="text-danger fw-bold mb-4">R$ @Model.Preco.ToString("N2")</h2>
+
+            <h5 class="fw-bold">Descrição do Veículo</h5>
+            <p class="lead text-muted mb-5">@Model.Descricao</p>
+
+            <div class="d-grid gap-2 d-md-block">
+                <button class="btn btn-danger btn-lg px-5 me-md-2 shadow" onclick="alert('Funcionalidade de compra integrada em breve!')">Comprar Agora</button>
+                <a asp-action="Index" class="btn btn-outline-secondary btn-lg px-4">Voltar para a Loja</a>
+            </div>
+        </div>
+    </div>
+</div>
